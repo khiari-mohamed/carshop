@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Orbitron', monospace;
+    background: #091017;
+    color: white;
+  }
+  
+  #root {
+    width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl;
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(37, 150, 190, 0.6), 0 0 40px rgba(37, 150, 190, 0.4);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-accent to-white bg-clip-text text-transparent;
+  }
+  
+  .car-card {
+    @apply glass-effect rounded-2xl p-6 transform transition-all duration-500 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent to-primary text-white font-bold py-4 px-8 rounded-full transform transition-all duration-300 hover:scale-110 hover:shadow-lg neon-glow;
+  }
+  
+  .btn-secondary {
+    @apply glass-effect text-white font-semibold py-3 px-6 rounded-full border-2 border-white/30 transform transition-all duration-300 hover:bg-white/20 hover:scale-105;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  }
+  
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+  
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+}
